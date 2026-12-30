@@ -148,14 +148,14 @@ exp(-theta * 60) # 35% autocorrelation after 60 minutes (entire game)
 dt = 1 / 60 # one second intervals
 n = 60 / dt
 
-color = c("orange", "deepskyblue", "seagreen2", "plum", "navy", "firebrick3")
+color = LaMaColors(6) # c("orange", "deepskyblue", "seagreen2", "plum", "navy", "firebrick3")
 
 pdf("./figs/simOU_process.pdf", width = 8, height = 5)
 
 set.seed(13)
 # one realization
-plot(NA, xlim = c(0, 60), ylim = c(-2.5, 2.5), xlab = "time (minutes)", 
-     ylab = "hotness", bty = "n")
+plot(NA, xlim = c(0, 60), ylim = c(-2.5, 2.5), xlab = "Time (minutes)", 
+     ylab = "Hotness", bty = "n")
 x = numeric(n)
 time = 1:n * dt
 x[1] = rnorm(1, 0, sqrt(sigma^2 / (2 * theta)))

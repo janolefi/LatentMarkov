@@ -125,17 +125,17 @@ par(mfrow = c(1, 1), mar = c(4.5, 4, 2, 4) + 0.1)
 date = as.POSIXct(data$Date)
 ind = (length(date) - 1000):length(date)
 plot(date[ind], data$return[ind], yaxt = "n", 
-     type = "l", bty = "n", ylab = "", ylim = c(-0.4, 0.2), xlab = "date")
+     type = "l", bty = "n", ylab = "", ylim = c(-0.4, 0.2), xlab = "Date")
 
 lines(date[ind], (2 * beta * exp(Mean / 2) - 0.4)[ind], 
-      type = "l", lwd = 1, col = "orange") # mean
+      type = "l", lwd = 1, col = LaMaColors(1)) # mean
 Interval = 2 * beta * exp(quant / 2) - 0.4
 polygon(c(date[ind], rev(date[ind])), c(Interval[ind, 1], rev(Interval[ind, 2])), 
-        col = scales::alpha("orange", 0.5), border = F)
+        col = scales::alpha(LaMaColors(1), 0.5), border = F)
 axis(2, at = seq(-0.2, 0.2, by = 0.1), labels = seq(-0.2, 0.2, by = 0.1))
 axis(4, at = seq(-0.4, -0.1, by = 0.1), labels = 0.5 * (seq(-0.4, -0.1, by = 0.1) + 0.4))
-mtext("volatility", side = 4, line = 3, at = -0.3)
-mtext("return", side = 2, line = 3, at = 0)
+mtext("Volatility", side = 4, line = 3, at = -0.3)
+mtext("Return", side = 2, line = 3, at = 0)
 dev.off()
 
 

@@ -22,6 +22,7 @@ datalist = split(fev, fev$ptnum)
 sum(sapply(datalist, function(X) sum(X$fev == 999)))
 # 96 patients died
 
+
 plot(data$days, data$fev, xlab = "time", ylab = "fav", bty = "n", pch = 20)
 hist(data$fev, prob = T, border = "white", main = "Histogram of fev", 
      xlab = "fev", breaks = 100)
@@ -109,21 +110,23 @@ for(i in ptnums){
 
 # Figure as shown in the paper --------------------------------------------
 
-color = c("orange", "deepskyblue")
+color = LaMaColors(2)# c("orange", "deepskyblue")
+
 pdf("./figs/cthmm_marginal.pdf", width = 8, height = 4)
+
 # marginal distribution without and with acute infection in the last 14 days
 par(mfrow = c(1, 2))
-hist(data$fev[which(data$acute == 0)], prob = T, border = "white", ylab = "density",
-     main = "acute = 0", xlab = "fev", breaks = 150, ylim = c(0, 0.02), xlim = c(0, 150))
+hist(data$fev[which(data$acute == 0)], prob = T, border = "white", ylab = "Density",
+     main = "acute = 0", xlab = "FEV", breaks = 150, ylim = c(0, 0.02), xlim = c(0, 150))
 for(j in 1:2) curve(delta0[j] * dnorm(x, beta[j, 1], sigma[j]), add = T, 
                     col = color[j], lwd = 2)
 curve(delta0[1] * dnorm(x, beta[1, 1], sigma[1]) + delta0[2] * dnorm(x, beta[2, 1], sigma[2]),
       add = T, lwd = 2, lty = 2)
 legend("topleft", lwd = 2, col = c(color, "black"), lty = c(1, 1, 2),
-       legend = c(paste("state", 1:2), "marginal"), bty = "n") 
+       legend = c(paste("State", 1:2), "Marginal"), bty = "n") 
 
-hist(data$fev[which(data$acute == 1)], prob = T, border = "white",  ylab = "density",
-     main = "acute = 1", xlab = "fev", breaks = 50, ylim = c(0, 0.02), xlim = c(0, 150))
+hist(data$fev[which(data$acute == 1)], prob = T, border = "white",  ylab = "Density",
+     main = "acute = 1", xlab = "FEV", breaks = 50, ylim = c(0, 0.02), xlim = c(0, 150))
 for(j in 1:2) curve(delta1[j] * dnorm(x, beta[j, 1] + beta[j, 2], sigma[j]), 
                     add = T, col = color[j], lwd = 2)
 curve(delta1[1] * dnorm(x, beta[1, 1] + beta[1, 2], sigma[1]) + 

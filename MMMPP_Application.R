@@ -15,15 +15,15 @@ surftimes = readRDS("./data/minkewhales.rds")
 
 # Some EDA ----------------------------------------------------------------
 
-pdf("./figs/mmpp_divetimes.pdf", width = 7, height = 4)
+# pdf("./figs/mmpp_divetimes.pdf", width = 7, height = 4)
 par(mfrow = c(4, 1), mar = c(4.1, 2, 0, 2) + 0.1)
 for(i in 1:4){
   plot(surftimes[[i]], rep(1, length(surftimes[[i]])), ylim = c(0, 1.5), type = "h", 
        yaxt = "n", xaxt = "n", xlab = "Dive time in seconds", ylab = "", 
-       bty = "n", xlim = c(0, 3500))
+       bty = "n", xlim = c(0, 3500), col = "darkblue", lwd = 1)
   axis(1, at = seq(0, 3500, 500), labels = seq(0, 3500, 500))
 }
-dev.off()
+# dev.off()
 
 
 # Loading the negative log-likelihood function ----------------------------
