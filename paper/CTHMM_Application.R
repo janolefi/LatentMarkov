@@ -34,7 +34,7 @@ hist(data$fev, prob = T, border = "white", main = "Histogram of fev",
 
 # Loading the negative log-likelihood function ----------------------------
 
-source("likelihood_functions.R")
+source("paper/likelihood_functions.R")
 
 
 # Model fitting -----------------------------------------------------------

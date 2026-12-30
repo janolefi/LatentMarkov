@@ -32,7 +32,7 @@ hist(data$return, xlim = c(-0.1, 0.1), prob = TRUE, border = "white",
 
 # Loading the negative log-likelihood function ----------------------------
 
-source("likelihood_functions.R")
+source("paper/likelihood_functions.R")
 
 
 # Model fitting -----------------------------------------------------------

@@ -2,19 +2,20 @@
 
 This repository contains R code for the case studies presented in the paper "[How to build your latent Markov model - the role of time and space](https://journals.sagepub.com/doi/abs/10.1177/1471082X251355681)". The paper provides a unified view on hidden Markov models (HMMs), state-space models (SSMs) and Markov modulated (marked) Poisson processes (MM(M)PPs), discussing model choices regarding the operationalization of time and the state space. The code provided here illustrates the concepts discussed in the paper by fitting the models to example real data.
 
-The code is organized as follows. Each case study presented in the paper has its own `.R` file. The files are:
+There are two versions of each case study:
 
-* <a href="https://github.com/janolefi/LatentMarkov/blob/main/HMM_Application.R">`HMM_Application.R`</a>: Illustrating discrete-time HMMs by analyzing the movement track of an elephant
-from Etosha National Park.
-* <a href="https://github.com/janolefi/LatentMarkov/blob/main/CTHMM_Application.R">`ctHMM_Application.R`</a>: Illustrating continuous-time HMMs by analyzing data collected on forced expiratory volumes (FEV)
-measured for lung transplant recipients.
-* <a href="https://github.com/janolefi/LatentMarkov/blob/main/SSM_Application.R">`SSM_Application.R`</a>: Illustrating SSMs by fitting a stochastic volatility model to daily Bitcoin returns.
-* <a href="https://github.com/janolefi/LatentMarkov/blob/main/ctSSM_Application.R">`ctSSM_Application.R`</a>: Illustrating continuous-time SSMs by analyzing seven-meter throws in handball to find evidence for a hot hand effect.
-* <a href="https://github.com/janolefi/LatentMarkov/blob/main/MMMPP_Application.R">`MMMPP_Application.R`</a>: Illustrating MMPPs by analyzing the surfacing times of minke whales.
+* `updated`: **We recommend starting here.** The case studies written with the current interface of the R package [`LaMa`](https://janolefi.github.io/LaMa/) (version 3.1.0 or later). Each file is self-contained and shows the whole workflow, from the likelihood function to model fitting with automatic differentiation and several starting values, state decoding and model checking.
+* `paper`: The original code of the paper. All likelihood functions are in [`likelihood_functions.R`](https://github.com/janolefi/LatentMarkov/blob/main/paper/likelihood_functions.R), both in base R and using `LaMa`. This code was written for older versions of `LaMa` and does not fully run with the current one.
 
-Additionally, the file <a href="https://github.com/janolefi/LatentMarkov/blob/main/likelihood_functions.R">`likelihood_functions.R`</a> contains all negative log-likelihood functions used to fit the above models via direct numerical maximum likelihood estimation as explained in the paper. For each fitted model, we provide a base R version as well as a high performance version of the likelihood implemented in the R package <a href="https://github.com/janolefi/LaMa" target="_blank">`LaMa`</a>.
+| Case study | Updated | Paper |
+|---|---|---|
+| Discrete-time HMMs: movement track of an elephant from Etosha National Park | [`HMM.R`](https://github.com/janolefi/LatentMarkov/blob/main/updated/HMM.R) | [`HMM_Application.R`](https://github.com/janolefi/LatentMarkov/blob/main/paper/HMM_Application.R) |
+| Continuous-time HMMs: forced expiratory volumes (FEV) measured for lung transplant recipients | [`CTHMM.R`](https://github.com/janolefi/LatentMarkov/blob/main/updated/CTHMM.R) | [`CTHMM_Application.R`](https://github.com/janolefi/LatentMarkov/blob/main/paper/CTHMM_Application.R) |
+| SSMs: stochastic volatility model for daily Bitcoin returns | [`SSM.R`](https://github.com/janolefi/LatentMarkov/blob/main/updated/SSM.R) | [`SSM_Application.R`](https://github.com/janolefi/LatentMarkov/blob/main/paper/SSM_Application.R) |
+| Continuous-time SSMs: seven-metre throws in handball, to find evidence for a hot hand effect | [`ctSSM.R`](https://github.com/janolefi/LatentMarkov/blob/main/updated/ctSSM.R) | [`ctSSM_Application.R`](https://github.com/janolefi/LatentMarkov/blob/main/paper/ctSSM_Application.R) |
+| MMPPs: surfacing times of minke whales | [`MMPP.R`](https://github.com/janolefi/LatentMarkov/blob/main/updated/MMPP.R) | [`MMMPP_Application.R`](https://github.com/janolefi/LatentMarkov/blob/main/paper/MMMPP_Application.R) |
 
-The figures presented in the paper are provided in the folder `figs` and all data necessary will either be downloaded automatically by running the case study code, or is included in the folder `data` and will be loaded automatically.
+All files need to be run from the top-level folder, e.g. by opening `LatentMarkov.Rproj` in RStudio. The data are either downloaded automatically or included in the folder `data`. The figures presented in the paper are in the folder `figs`, those of the updated case studies in `updated/figs`.
 
 When using `LaMa`, please cite the package as follows:
 

@@ -50,7 +50,7 @@ data$timestamp[1]; data$timestamp[nrow(data)]
 
 # Loading the negative log-likelihood function ----------------------------
 
-source("likelihood_functions.R")
+source("paper/likelihood_functions.R")
 
 
 # Fitting a homogeneous HMM -----------------------------------------------

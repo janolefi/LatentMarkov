@@ -77,7 +77,7 @@ length(unique(data$matchID)) # in 205 matches
 
 # Loading the negative log-likelihood function ----------------------------
 
-source("likelihood_functions.R")
+source("paper/likelihood_functions.R")
 
 
 # To avoid redundant calculations, we calculate the unique time differences and match them to the corresponding rows

@@ -28,7 +28,7 @@ for(i in 1:4){
 
 # Loading the negative log-likelihood function ----------------------------
 
-source("likelihood_functions.R")
+source("paper/likelihood_functions.R")
 
 
 # Model fitting -----------------------------------------------------------
