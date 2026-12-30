@@ -1,6 +1,6 @@
-# Case studies for "How to build your latent Markov model - the role of time and space"
+# Case studies for "[How to build your latent Markov model - the role of time and space](https://journals.sagepub.com/doi/abs/10.1177/1471082X251355681)"
 
-This repository contains R code for the case studies presented in the paper "How to build your latent Markov model - the role of time and space". The paper provides a unified view on hidden Markov models (HMMs), state-space models (SSMs) and Markov modulated (marked) Poisson processes (MM(M)PPs), discussing model choices regarding the operationalization of time and the state space. The code provided here illustrates the concepts discussed in the paper by fitting the models to example real data.
+This repository contains R code for the case studies presented in the paper "[How to build your latent Markov model - the role of time and space](https://journals.sagepub.com/doi/abs/10.1177/1471082X251355681)". The paper provides a unified view on hidden Markov models (HMMs), state-space models (SSMs) and Markov modulated (marked) Poisson processes (MM(M)PPs), discussing model choices regarding the operationalization of time and the state space. The code provided here illustrates the concepts discussed in the paper by fitting the models to example real data.
 
 The code is organized as follows. Each case study presented in the paper has its own `.R` file. The files are:
 
@@ -18,6 +18,6 @@ The figures presented in the paper are provided in the folder `figs` and all dat
 
 When using `LaMa`, please cite the package as follows:
 
-Koslik Jan-Ole (2024). LaMa: Fast Numerical Maximum Likelihood Estimation for Latent Markov Models. R package version 2.0.2 <https://CRAN.R-project.org/package=LaMa>.
+Fischer Jan-Ole (2026). LaMa: Fast Numerical Maximum Likelihood Estimation for Latent Markov Models. R package version 3.1.0 <https://CRAN.R-project.org/package=LaMa>.
 
 Or in R type `citation(package = "LaMa")`.
